@@ -1,0 +1,11 @@
+{
+  "idl": "./anchor/target/idl/angpao.json",
+  "scripts": {
+    "js": [
+      {
+        "from": "@codama/renderers-js",
+        "args": ["./app/generated/angpao"]
+      }
+    ]
+  }
+}
