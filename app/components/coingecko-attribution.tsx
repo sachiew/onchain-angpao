@@ -1,5 +1,5 @@
-/** Text attribution for price data (CoinGecko API terms ask for "Powered by CoinGecko API"). */
-export function CoinGeckoAttribution({ className = "" }: { className?: string }) {
+/** Text attribution for price data (Coingecko API terms ask for "Powered by Coingecko API"). */
+export function CoingeckoAttribution({ className = "" }: { className?: string }) {
   return (
     <a
       href="https://www.coingecko.com/en/api"
@@ -7,7 +7,7 @@ export function CoinGeckoAttribution({ className = "" }: { className?: string })
       rel="noopener noreferrer"
       className={`text-[11px] text-muted underline-offset-2 hover:underline ${className}`}
     >
-      Powered by CoinGecko API
+      Powered by Coingecko API
     </a>
   );
 }

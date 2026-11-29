@@ -8,13 +8,13 @@ Status: **implemented** (M1–M6 shipped). Kept as the design record: architectu
 |---|---|
 | Anchor docs (install, changelog, testing) | Read. Latest stable: **anchor-cli 1.2.2**. The default test template is **LiteSVM (Rust)**. Since 1.0, the TS package is `@anchor-lang/core`. |
 | `solana-foundation/templates` → `kit/nextjs-anchor` | Read from GitHub source (solana.com returned 429). Scaffold command: `npx create-solana-dapp@latest -t solana-foundation/templates/kit/nextjs-anchor` |
-| CoinGecko docs + TS SDK README | Read. `new Coingecko({ demoAPIKey, environment: 'demo' })`, `client.simple.price.get({ ids, vs_currencies })`. myr/sgd/idr/usd/cny all supported. The Demo plan allows 100 calls/min. |
+| Coingecko docs + TS SDK README | Read. `new Coingecko({ demoAPIKey, environment: 'demo' })`, `client.simple.price.get({ ids, vs_currencies })`. myr/sgd/idr/usd/cny all supported. The Demo plan allows 100 calls/min. |
 | Solana Actions spec v2.3 (GitHub) | Read. CORS rules and `actions.json` rules are covered. **A partially signed transaction (another fee payer) is allowed**: the client must not change the fee payer. |
 | Kora RPC reference (GitHub) | Read. It offers `signTransaction` / `signAndSendTransaction`, and the TS client is `@solana/kora@0.3.0`. Our relayer interface mirrors these methods. |
 | Privy Solana recipe | Read. `@privy-io/react-auth/solana` provides `useWallets` and `useSignTransaction({ transaction: Uint8Array, wallet })`, and it builds transactions with Kit. **Not documented: signing when someone else pays the fee.** I'll test this first in M4. |
 | solana.com fee-sponsorship, Kora, Kit pages | **429, not read.** I'll retry them in M2/M4. Kit APIs will be checked against the installed package types instead. |
 | Solana Pay transaction request spec | **Not found**: the repo moved and now hosts something else. I'll locate it before M5. |
-| Solana MCP / solana-dev-skill / CoinGecko MCP | Not available in this environment. |
+| Solana MCP / solana-dev-skill / Coingecko MCP | Not available in this environment. |
 
 ## 2. Architecture
 
@@ -24,7 +24,7 @@ Browser (Next.js 16 / React 19 / Tailwind 4 / Kit)
  ├─ Claimer: wallet-standard | Privy embedded | burner (localStorage)
  │     └─ signs claim tx ONLY as `claimer` → POST /api/claim/submit
  ├─ Live feed: accountSubscribe(angpao PDA) → decode with Codama → feed
- └─ /api/price (CoinGecko, 60 s cache)
+ └─ /api/price (Coingecko, 60 s cache)
 
 Vercel serverless routes
  ├─ /api/claim/build   → check gate + rate limit → v0 tx, feePayer = relayer, [CU price, CU limit, claim]

@@ -10,7 +10,7 @@ import { useCallback, useEffect, useSyncExternalStore } from "react";
  * makes every dictionary match `en` key for key.
  *
  * Not translated on purpose: user greetings (they're the sender's words), wallet names,
- * "Powered by CoinGecko API" (attribution wording), and server API error messages.
+ * "Powered by Coingecko API" (attribution wording), and server API error messages.
  */
 export type SiteLang = "en" | "zh";
 export const SITE_LANGS: { key: SiteLang; label: string }[] = [

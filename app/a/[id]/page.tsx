@@ -24,7 +24,7 @@ import { Reveal } from "../../components/reveal";
 import { ClaimFeed } from "../../components/claim-feed";
 import { CurrencySelect } from "../../components/currency-select";
 import { BurnerPanel } from "../../components/burner-panel";
-import { CoinGeckoAttribution } from "../../components/coingecko-attribution";
+import { CoingeckoAttribution } from "../../components/coingecko-attribution";
 import { VideoEmbed } from "../../components/video-embed";
 import { splitMessage } from "../../lib/video";
 import { getTheme } from "../../lib/themes";
@@ -246,7 +246,7 @@ function ClaimView({ pda }: { pda: Address }) {
           {createdValue ? t.claim.atCreation(createdValue) : ""}
           {toFiat(data.totalLamports) ? t.claim.now(toFiat(data.totalLamports)!) : ""}
         </p>
-        <CoinGeckoAttribution />
+        <CoingeckoAttribution />
       </div>
 
       {/* Live feed */}

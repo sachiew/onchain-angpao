@@ -13,7 +13,7 @@ Send red packets (angpao / hongbao / duit raya) on Solana. Pick a total, a numbe
 - **Instant wallets** for people who don't have one: Privy embedded wallets (email/Google) when `NEXT_PUBLIC_PRIVY_APP_ID` is set (tested live with the relayer paying the fee), otherwise an in-browser burner wallet. Android users also get Mobile Wallet Adapter.
 - **Gates:** anyone with the link, a **passphrase** (the server co-signs), or an **invite list** of up to 50 wallets (enforced by the program).
 - **Live claim feed** through a websocket account subscription, a countdown, a sold-out state and a 👑 for the luckiest packet.
-- **Local currency** everywhere (22 currencies including USD, EUR, GBP, JPY, CNY, HKD, SGD, MYR, IDR, THB, INR and AUD) via CoinGecko, showing the value at creation and the value now.
+- **Local currency** everywhere (22 currencies including USD, EUR, GBP, JPY, CNY, HKD, SGD, MYR, IDR, THB, INR and AUD) via Coingecko, showing the value at creation and the value now.
 - **English / 中文 site toggle** in the header. It is remembered per browser, and Chinese-language browsers start in 中文.
 - **8 themes:** Chinese New Year, Hari Raya, Deepavali, Christmas, Birthday, Wedding, Graduation and Custom. Each has greetings in English, Bahasa Melayu and 中文.
 - **Optional YouTube video:** paste a link and it previews right away. It plays for each guest right after they claim. CNY and Christmas suggest a song. The video ID rides in the onchain greeting as a trailing ` youtu.be/<id>` (21 bytes, no program change), plus `?t=<seconds>` when the pasted link has a start time (`t=5`, `t=1m30s`) and is embedded from youtube-nocookie.com.
@@ -219,7 +219,7 @@ These are enforced by the program in `anchor/programs/angpao/src/constants.rs`, 
 | GitHub link and feedback handle in the footer | `REPO_URL` and `FEEDBACK_X` in `app/components/site-footer.tsx`. Set `FEEDBACK_X` to `null` to hide it |
 | "Mainnet coming soon" pill, "What's next" roadmap, "Tell me on X" link | `app/page.tsx` |
 | Deploy-to-Vercel button | the `repository-url` in this README |
-| Currencies and the default currency | `app/lib/fiat.ts` (must be CoinGecko `vs_currencies` codes) and `NEXT_PUBLIC_DEFAULT_FIAT` |
+| Currencies and the default currency | `app/lib/fiat.ts` (must be Coingecko `vs_currencies` codes) and `NEXT_PUBLIC_DEFAULT_FIAT` |
 | Themes and greetings | `app/lib/themes.ts` |
 | Site text and translations (EN / 中文) | `app/lib/i18n.tsx`. To add a language, copy the `en` dictionary; TypeScript makes every language match it key for key |
 
@@ -227,7 +227,7 @@ These are enforced by the program in `anchor/programs/angpao/src/constants.rs`, 
 
 - **Privy** (optional): create an app at dashboard.privy.io. Enable **Email** and **Google** under Authentication (Google is on the Socials tab). Add every site you serve, including `http://localhost:3000`, under **Configuration → App settings → Domains**. A missing domain makes login fail. `NEXT_PUBLIC_*` values are built into the page, so redeploy after changing them.
 - **RPC:** `NEXT_PUBLIC_RPC_URL` is visible in the browser. Use a key you're fine exposing, ideally restricted to your domain in the provider's dashboard. `RPC_URL` stays on the server. The same Helius devnet URL works for both. In zsh, quote URLs that contain `?`.
-- **CoinGecko:** CoinGecko's API terms ask you to credit them, which is why the "Powered by CoinGecko API" link is in the footer and on claim pages. Keep it. Prices are cached for 60 s on the server and at the CDN.
+- **Coingecko:** Coingecko's API terms ask you to credit them, which is why the "Powered by Coingecko API" link is in the footer and on claim pages. Keep it. Prices are cached for 60 s on the server and at the CDN.
 - **Upstash:** required in production (see above). The free tier is plenty.
 
 ## Mainnet notes
@@ -265,7 +265,7 @@ app/
   create/  a/[id]/  dashboard/          pages (a/[id] also has opengraph-image + metadata)
   api/claim/{build,submit}              gasless relayer
   api/pay/claim                         Solana Pay transaction request
-  api/price  api/relayer                CoinGecko proxy, public relayer info
+  api/price  api/relayer                Coingecko proxy, public relayer info
   generated/angpao/                     Codama client (generated, don't edit)
   lib/                                  split, fiat, themes, gate, feed, claim-tx, wallet/*, server/*
 scripts/                                relayer + smoke scripts

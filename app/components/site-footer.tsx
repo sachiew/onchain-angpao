@@ -1,6 +1,6 @@
 "use client";
 
-import { CoinGeckoAttribution } from "./coingecko-attribution";
+import { CoingeckoAttribution } from "./coingecko-attribution";
 import { useT } from "../lib/i18n";
 
 /** Forks: point these at your own repo / handle (or clear FEEDBACK_X to hide the line). */
@@ -28,7 +28,7 @@ export function SiteFooter() {
             </a>
           </p>
         )}
-        <CoinGeckoAttribution className="text-xs" />
+        <CoingeckoAttribution className="text-xs" />
       </div>
     </footer>
   );

@@ -32,7 +32,7 @@ async function fetchPrices(): Promise<Prices> {
     // set COINGECKO_DEMO_API_KEY (free) for anything shared.
     const url = `https://api.coingecko.com/api/v3/simple/price?${new URLSearchParams(params)}`;
     const res = await fetch(url, { headers: { accept: "application/json" } });
-    if (!res.ok) throw new Error(`CoinGecko ${res.status}`);
+    if (!res.ok) throw new Error(`Coingecko ${res.status}`);
     data = await res.json();
   }
   return { solana: data.solana ?? {}, "usd-coin": data["usd-coin"], fetchedAt: Date.now() };

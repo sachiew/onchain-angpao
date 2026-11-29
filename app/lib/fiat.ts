@@ -1,5 +1,5 @@
 /**
- * Display currencies, in dropdown order. Every code must be a CoinGecko `vs_currencies`
+ * Display currencies, in dropdown order. Every code must be a Coingecko `vs_currencies`
  * value (checked against /simple/supported_vs_currencies) and exactly 3 ASCII letters,
  * because it's stored onchain in the 3-byte `fiat_code` field. Append freely; existing
  * angpaos only need their own code to stay in this list.
