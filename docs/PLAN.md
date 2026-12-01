@@ -151,7 +151,7 @@ The cap of **50 is safe**, with about 290 bytes to spare (room for about 85 pack
 | @privy-io/react-auth | 3.52.1 | |
 | @solana-mobile/wallet-standard-mobile | 0.7.1 | Android MWA |
 | @coingecko/coingecko-typescript | 9.1.0 | |
-| @upstash/redis, @upstash/ratelimit | 1.41.1 / 2.2.3 | |
+| @upstash/redis | 1.41.1 | Rate limits are hand-rolled in `app/lib/server/store.ts` |
 | qrcode.react | 4.2.0 | |
 | vitest | latest | App tests |
 
